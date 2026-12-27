@@ -19,9 +19,14 @@
 <h1>Playerstep</h1>
 <p>An Android app that shows Roblox creators the analytics for their own experiences. Made by Podeus.</p>
 <ul>
+  <li><a href="updates.html">Updates</a></li>
+  <li id="feedback" hidden><a href="feedback.html">Send feedback</a></li>
   <li><a href="privacy.html">Privacy Policy</a></li>
   <li><a href="terms.html">Terms of Service</a></li>
 </ul>
 <p>Playerstep is an independent app. It is not made, endorsed or sponsored by Roblox Corporation.</p>
+<script>
+fetch("site.json").then(r => r.json()).then(s => { document.getElementById("feedback").hidden = !s.feedbackEmail; }).catch(() => {});
+</script>
 </body>
 </html>

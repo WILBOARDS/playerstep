@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playerstep Updates</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; color: #17181a; background: #fff; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 .5rem; }
+  .date { color: #5c5f63; margin: 0 0 1.5rem; }
+  li { margin: .4rem 0; }
+  a { color: inherit; }
+  @media (prefers-color-scheme: dark) { body { color: #eceded; background: #131415; } .date { color: #a5a8ac; } }
+  .body { white-space: pre-line; }
+</style>
+</head>
+<body>
+<p><a href="index.html">Playerstep</a></p>
+<h1>Updates</h1>
+<p class="date">News from Podeus</p>
+<div id="news"><p>Loading…</p></div>
+<noscript><p>Turn on JavaScript to see the updates.</p></noscript>
+<script>
+const box = document.getElementById("news");
+const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.append(e); };
+fetch("site.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(s => {
+  box.replaceChildren();
+  const news = [...s.updates].sort((a, b) => b.date.localeCompare(a.date));
+  if (!news.length) add("p", "No news yet. Updates from Podeus will appear here.");
+  for (const n of news) {
+    add("h2", n.title);
+    add("p", new Date(n.date + "T00:00:00").toLocaleDateString("en", { dateStyle: "long" }), "date");
+    if (n.body) add("p", n.body, "body");
+  }
+}).catch(() => { box.replaceChildren(); add("p", "Couldn't load the updates. Refresh the page to try again."); });
+</script>
+</body>
+</html>

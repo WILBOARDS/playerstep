@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playerstep Feedback</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; color: #17181a; background: #fff; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 2.25rem 0 .5rem; }
+  .date { color: #5c5f63; margin: 0 0 1.5rem; }
+  li { margin: .4rem 0; }
+  a { color: inherit; }
+  @media (prefers-color-scheme: dark) { body { color: #eceded; background: #131415; } .date { color: #a5a8ac; } }
+  textarea { box-sizing: border-box; width: 100%; min-height: 10rem; font: inherit; padding: .75rem; margin: .4rem 0 1rem; }
+  button { font: inherit; font-weight: 600; padding: .7rem 1.2rem; border: 0; border-radius: .6rem; background: #ffd21f; color: #17181a; cursor: pointer; }
+</style>
+</head>
+<body>
+<p><a href="index.html">Playerstep</a></p>
+<h1>Send feedback</h1>
+<p id="status">Loading…</p>
+<form id="form" hidden>
+  <label for="message">Your feedback</label>
+  <textarea id="message" required></textarea>
+  <button>Open email app</button>
+</form>
+<noscript><p>Turn on JavaScript to send feedback.</p></noscript>
+<script>
+const status = document.getElementById("status"), form = document.getElementById("form");
+fetch("site.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(s => {
+  if (!s.feedbackEmail) { status.textContent = "Feedback isn't open yet. Please check back soon."; return; }
+  status.textContent = "Tell us what's broken or what you'd like to see. Your email app opens with the message ready to send.";
+  form.hidden = false;
+  form.onsubmit = e => {
+    e.preventDefault();
+    location.href = "mailto:" + s.feedbackEmail + "?subject=" + encodeURIComponent("Playerstep feedback") + "&body=" + encodeURIComponent(document.getElementById("message").value);
+  };
+}).catch(() => { status.textContent = "Couldn't load this page. Refresh to try again."; });
+</script>
+</body>
+</html>
